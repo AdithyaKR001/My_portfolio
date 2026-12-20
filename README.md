@@ -6,8 +6,6 @@ I am a software developer, based out of Bangalore, India, with more than 15 year
 
 I am currently developing AI/ML solutions to help customers with their business requirements, with a key focus on Large Language Models(LLMs), agentic AI development, deep learning, natural language processing (NLP), computer vision, and linear and logistic regression.
 
-More details regarding my work portfolio are available at my GIT repository: https://github.com/AdithyaKR001/My_portfolio
-
 I hold a post-graduate Master of Science (M.Sc.) degree in Machine Learning and Artificial Intelligence (ML and AI) from Liverpool John Moores University (LJMU), United Kingdom and a graduate engineering degree, B.E. in Computer Science and Engineering, from Anna University, Chennai, India.
 
 My key skills include:
@@ -26,9 +24,17 @@ My key skills include:
 
 ### **a. Large Language Models(LLMs) & Agentic AI Projects:**
 
-#### **i.	Agentic DevOps / Engineering Copilot:**
+> **About projects i–iii (reference builds):** these three are open, runnable reference implementations of patterns I have applied in client and SAP work: a tool-using DevOps agent, retrieval over a knowledge base of resolved incidents, and production concerns around embedding inference. Client code and data can't be shared, so each one is rebuilt from scratch on **synthetic or mock data** and can be run end to end on a laptop. They are not client deliverables, and no client names, code or data appear in them.
 
-* Development of a tool-using LLM agent that helps engineers track CI/CD pipelines, diagnose build/test failures, inspect resource usage, and manage tickets, as the productionizable evolution of an enterprise DevOps agent (e.g. an SAP Joule-style assistant). Runs fully locally against mock DevOps data, so no real CI/CD or ticketing credentials are required to try it.
+| Project | Pattern it demonstrates | Where I have used the pattern | Data |
+|---|---|---|---|
+| [i. Agentic DevOps Copilot](./2.a.i-agentic-devops-copilot) | Tool-using LLM agent with a human approval gate on write actions | LLM-based DevOps assistant work at SAP (Joule-style agent) | Mock JSON (pipelines, logs, tickets, usage) |
+| [ii. Incident-RAG](./2.a.ii-incident-rag) | Grounded RAG with citations and a retrieval evaluation harness | Incident-similarity retrieval over resolved tickets (see v. SmartResolve) | Synthetic: 184 incidents, 10 runbooks, 44 golden Q&A |
+| [iii. Model Serving at Scale (mini)](./2.a.iii-model-serving-at-scale) | Batched, cached, observable, autoscaled embedding service | Large-scale vectorization of incident data for retrieval | Synthetic request text, mock embedding backend |
+
+#### **i.	Agentic DevOps / Engineering Copilot (reference build):**
+
+* A tool-using LLM agent that helps engineers track CI/CD pipelines, diagnose build/test failures, inspect resource usage, and manage tickets. It is a reference build of the agent pattern I have worked with on enterprise DevOps assistants at SAP (Joule-style): an LLM that plans, calls tools, and asks a human before it changes anything. It runs fully locally against mock DevOps data, so no real CI/CD or ticketing credentials are needed to try it.
 
 * Programming language used: Python.
 
@@ -43,7 +49,7 @@ My key skills include:
 * Other technologies used:
     * Ollama: local LLM serving (tool-capable models such as Llama 3.1, Qwen 2.5, Mistral-Nemo), with OpenAI as a swappable alternative.
     * Docker & Docker Compose: one-command run of the full stack (API, Streamlit UI, Ollama).
-    * GitHub Actions: CI workflow that runs the deterministic test/eval suite.
+    * GitHub Actions: workflow definition for the deterministic test/eval suite (included in the project folder).
 
 * Architecture:
     * Agentic design: a LangGraph ReAct planning + tool-routing loop (not a single prompt), exposed via a CLI, a FastAPI REST API, and a Streamlit chat UI.
@@ -56,11 +62,11 @@ My key skills include:
 
 * Processing / evaluation steps:
     * Automated, repeatable agent evaluation (not manual eyeballing), scoring four dimensions: tool correctness, answer correctness, no invented ids (grounding/faithfulness), and respected HITL (safety) — with latency and tool-sequence also recorded.
-    * Deterministic scorer/harness unit tests (no API key or model required) plus a full agent evaluation run against the labelled case dataset, wired into a CI pipeline via GitHub Actions.
+    * Deterministic scorer/harness unit tests (no API key or model required), plus a harness that runs the live agent against a labelled set of 6 cases and gates on a pass-rate threshold. The live run needs an LLM (Ollama or an OpenAI key); a checked-in report of that run is still to come.
 
-#### **ii.	Incident-RAG: Grounded incident-resolution assistant:**
+#### **ii.	Incident-RAG: Grounded incident-resolution assistant (reference build):**
 
-* Development of a production-style RAG (Retrieval-Augmented Generation) service over a large DevOps knowledge base (resolved incidents + runbooks). Given a failure question in natural language, it retrieves the most relevant documents, answers only from that context, and cites the document ids it used. Pairs with the Agentic DevOps Copilot above as the retrieval/grounding layer that agent would call to stop reasoning from scratch. Runs fully locally on Ollama, no API key required.
+* A production-style RAG (Retrieval-Augmented Generation) service over a DevOps knowledge base of resolved incidents and runbooks. Given a failure question in natural language, it retrieves the most relevant documents, answers only from that context, and cites the document ids it used. It is a reference build of the incident-retrieval pattern behind SmartResolve (project v), extended with grounded answer generation, citations and a measurable evaluation loop. It pairs with the Agentic DevOps Copilot above as the retrieval layer that agent would call. Runs fully locally on Ollama, no API key required.
 
 * Programming language used: Python.
 
@@ -76,7 +82,7 @@ My key skills include:
     * Ollama: local chat (Llama 3.1) and embedding (nomic-embed-text) models.
     * Chroma: vector store for the embedded document corpus.
     * Docker & Docker Compose: one-command run of the full stack (ingest, API, chat UI, dashboard, Ollama).
-    * GitHub Actions: CI workflow that runs the deterministic test/eval suite.
+    * GitHub Actions: workflow definition for the deterministic test/eval suite (included in the project folder).
 
 * Architecture:
     * End-to-end RAG pipeline: ingest → chunk → embed → vector store (Chroma) → retrieve top-k → optional lexical rerank → grounded generation with citations.
@@ -85,15 +91,15 @@ My key skills include:
     * Fully env-driven tuning (`TOP_K`, `CHUNK_SIZE`, `CHUNK_OVERLAP`, `RERANK`) for a measure-tune-remeasure workflow.
 
 * Datasets used:
-    * Synthetic, reproducible corpus generated by a data-generation script: ~180 resolved incidents (symptoms, root cause, resolution) across 10 failure categories and 10 services, one runbook per category, plus ~40 labelled golden Q&A pairs for evaluation.
+    * Synthetic, reproducible corpus generated by a data-generation script (no real incident data): 184 resolved incidents (symptoms, root cause, resolution) across 10 failure categories and 10 services, one runbook per category, plus 44 labelled golden Q&A pairs for evaluation.
 
 * Processing / evaluation steps:
     * A RAG-specific evaluation harness (deterministic, unit-tested) scoring hit-rate@k, recall@k, precision@k, MRR, answer key-fact coverage, and citation validity.
-    * Automated, gated pipeline: evaluation exits non-zero when hit-rate@k falls below threshold, so CI can block retrieval/quality regressions.
+    * Gated evaluation: the eval exits non-zero when hit-rate@k falls below a threshold, so a CI job can block retrieval/quality regressions. The metric unit tests run without a model; the full retrieval + generation eval needs Ollama.
 
-#### **iii.	Model Serving at Scale (mini):**
+#### **iii.	Model Serving at Scale (mini) (reference build):**
 
-* Development of a focused demonstration of scalable, observable model inference: a FastAPI embedding service with server-side request batching, an LRU+TTL cache, Prometheus metrics, a Grafana dashboard, and a Kubernetes HorizontalPodAutoscaler, backed by a load test that measures the effect of batching and caching rather than just claiming it. Runs fully locally with a dependency-free mock backend (no model download, no API key), and is pluggable to a real local Ollama embedding model with one env var.
+* A reference build of the serving concerns that come up once embedding pipelines like the one in SmartResolve (project v) move to production: throughput, latency, cost per request and observability. A focused demonstration of scalable, observable model inference: a FastAPI embedding service with server-side request batching, an LRU+TTL cache, Prometheus metrics, a Grafana dashboard, and a Kubernetes HorizontalPodAutoscaler, backed by a load test that measures the effect of batching and caching rather than just claiming it. Runs fully locally with a dependency-free mock backend (no model download, no API key), and is pluggable to a real local Ollama embedding model with one env var.
 
 * Programming language used: Python.
 
@@ -121,20 +127,21 @@ My key skills include:
 
 * Processing / evaluation steps:
     * A before/after load test comparing three server configurations (no batching or caching, batching only, batching plus caching) under identical concurrent traffic, reporting throughput and p50/p95/p99 latency for each — checked-in result shows roughly a 9x throughput improvement from naive to fully-optimized.
-    * Deterministic unit tests (cache eviction/TTL, mock backend, and batch-coalescing behaviour) requiring no model or network access, wired into CI via GitHub Actions.
+    * The load test runs against the mock backend on one machine, so the numbers show the relative effect of batching and caching (about 66 → 127 → 580 requests/second), not production capacity.
+    * Deterministic unit tests (cache eviction/TTL, mock backend, and batch-coalescing behaviour) requiring no model or network access, with a GitHub Actions workflow definition included in the project folder.
 
-#### **iv.	AI Medical Summary Generation using LLMs for client in the medical insurance domain:**
+#### **iv.	AI Medical Report Summarization (SAP client project, medical insurance domain):**
 
-* Development of an application to generate AI-based LLM medical summaries to calculate the life expectancy of patients, using large-language models, to speed up medical insurance calculation by 70% and find candidates for potential insurance arbitration by 60%.
+* Designed microservices that turn scanned medical reports into LLM-generated medical summaries for life-expectancy and premium calculation, speeding up medical insurance premium and arbitrage potential calculations by 70%. Summaries and runtime errors are logged for auditability. The code in this folder is the service logic only; no client data is included.
 
 * Programming languages used: Python and Node.js.
 
-* Python libraries used:
+* Libraries and services used:
     * OlmOCR
     * AWS Textract
     * OpenAI
-    * Flask
-    * Puppeteer
+    * Flask (Python)
+    * Puppeteer (Node.js)
 * Other technologies used:
     * DigitalOcean: cloud computing platform to host the microservices for the various functionalities of the application.
     * Firebase: to store the input and output files and to log the generated summary and runtime errors in RTDB.
@@ -238,7 +245,7 @@ My key skills include:
     * Feature extraction, model building and evaluation using CRF.
     * Disease-Treatment dictionary creation.
 
-## **c.	Computer Vision:**
+### **c.	Computer Vision:**
 
 #### **i.	Skin Cancer Detection:**
 
@@ -269,7 +276,7 @@ My key skills include:
     * Data augmentation and splitting.
     * Model training and evaluation.
 
-## **d.	Other projects:**
+### **d.	Other projects:**
 
 #### **i.	Customer churn classifier for the Telecom Industry:**
 
