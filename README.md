@@ -6,8 +6,6 @@ I am a software developer, based out of Bangalore, India, with more than 15 year
 
 I am currently developing AI/ML solutions to help customers with their business requirements, with a key focus on Large Language Models(LLMs), agentic AI development, deep learning, natural language processing (NLP), computer vision, and linear and logistic regression.
 
-More details regarding my work portfolio are available at my GIT repository: https://github.com/AdithyaKR001/My_portfolio
-
 I hold a post-graduate Master of Science (M.Sc.) degree in Machine Learning and Artificial Intelligence (ML and AI) from Liverpool John Moores University (LJMU), United Kingdom and a graduate engineering degree, B.E. in Computer Science and Engineering, from Anna University, Chennai, India.
 
 My key skills include:
@@ -30,9 +28,9 @@ My key skills include:
 
 | Project | Pattern it demonstrates | Where I have used the pattern | Data |
 |---|---|---|---|
-| [i. Agentic DevOps Copilot](./2.a.i.%20Agentic%20DevOps%20Copilot) | Tool-using LLM agent with a human approval gate on write actions | LLM-based DevOps assistant work at SAP (Joule-style agent) | Mock JSON (pipelines, logs, tickets, usage) |
-| [ii. Incident-RAG](./2.a.ii.%20Incident-RAG) | Grounded RAG with citations and a retrieval evaluation harness | Incident-similarity retrieval over resolved tickets (see v. SmartResolve) | Synthetic: 184 incidents, 10 runbooks, 44 golden Q&A |
-| [iii. Model Serving at Scale (mini)](./2.a.iii.%20Model%20Serving%20at%20Scale) | Batched, cached, observable, autoscaled embedding service | Large-scale vectorization of incident data for retrieval | Synthetic request text, mock embedding backend |
+| [i. Agentic DevOps Copilot](./2.a.i-agentic-devops-copilot) | Tool-using LLM agent with a human approval gate on write actions | LLM-based DevOps assistant work at SAP (Joule-style agent) | Mock JSON (pipelines, logs, tickets, usage) |
+| [ii. Incident-RAG](./2.a.ii-incident-rag) | Grounded RAG with citations and a retrieval evaluation harness | Incident-similarity retrieval over resolved tickets (see v. SmartResolve) | Synthetic: 184 incidents, 10 runbooks, 44 golden Q&A |
+| [iii. Model Serving at Scale (mini)](./2.a.iii-model-serving-at-scale) | Batched, cached, observable, autoscaled embedding service | Large-scale vectorization of incident data for retrieval | Synthetic request text, mock embedding backend |
 
 #### **i.	Agentic DevOps / Engineering Copilot (reference build):**
 
@@ -132,18 +130,18 @@ My key skills include:
     * The load test runs against the mock backend on one machine, so the numbers show the relative effect of batching and caching (about 66 → 127 → 580 requests/second), not production capacity.
     * Deterministic unit tests (cache eviction/TTL, mock backend, and batch-coalescing behaviour) requiring no model or network access, with a GitHub Actions workflow definition included in the project folder.
 
-#### **iv.	AI Medical Summary Generation using LLMs for client in the medical insurance domain:**
+#### **iv.	AI Medical Report Summarization (SAP client project, medical insurance domain):**
 
-* Development of an application to generate AI-based LLM medical summaries to calculate the life expectancy of patients, using large-language models, to speed up medical insurance calculation by 70% and find candidates for potential insurance arbitration by 60%.
+* Designed microservices that turn scanned medical reports into LLM-generated medical summaries for life-expectancy and premium calculation, speeding up medical insurance premium and arbitrage potential calculations by 70%. Summaries and runtime errors are logged for auditability. The code in this folder is the service logic only; no client data is included.
 
 * Programming languages used: Python and Node.js.
 
-* Python libraries used:
+* Libraries and services used:
     * OlmOCR
     * AWS Textract
     * OpenAI
-    * Flask
-    * Puppeteer
+    * Flask (Python)
+    * Puppeteer (Node.js)
 * Other technologies used:
     * DigitalOcean: cloud computing platform to host the microservices for the various functionalities of the application.
     * Firebase: to store the input and output files and to log the generated summary and runtime errors in RTDB.
@@ -247,7 +245,7 @@ My key skills include:
     * Feature extraction, model building and evaluation using CRF.
     * Disease-Treatment dictionary creation.
 
-## **c.	Computer Vision:**
+### **c.	Computer Vision:**
 
 #### **i.	Skin Cancer Detection:**
 
@@ -278,7 +276,7 @@ My key skills include:
     * Data augmentation and splitting.
     * Model training and evaluation.
 
-## **d.	Other projects:**
+### **d.	Other projects:**
 
 #### **i.	Customer churn classifier for the Telecom Industry:**
 
